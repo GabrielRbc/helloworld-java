@@ -70,7 +70,8 @@ jobs:
             ${{ runner.os }}-maven-
 
       - name: Afficher DEPLOY_ENV
-        run: echo "Environnement cible : ${{ env.DEPLOY_ENV }}"
+        run: |
+          echo "Environnement cible : ${{ env.DEPLOY_ENV }}"
 
       - name: Exécuter les tests unitaires
         run: mvn test
@@ -87,4 +88,5 @@ jobs:
           name: helloworld-${{ env.DEPLOY_ENV }}
 
       - name: Simuler le déploiement
-        run: echo "Déploiement de helloworld vers l'environnement ${{ env.DEPLOY_ENV }}"
+        run: |
+          echo "Déploiement de helloworld vers l'environnement ${{ env.DEPLOY_ENV }}"
